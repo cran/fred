@@ -1,0 +1,18 @@
+#' @keywords internal
+#' @concept FRED
+#' @concept Federal Reserve
+#' @concept economic data
+#' @concept US economy
+#' @concept GDP
+#' @concept inflation
+#' @concept employment
+#' @concept interest rates
+#' @concept time series
+"_PACKAGE"
+
+## usethis namespace: start
+#' @importFrom cli cli_abort
+#' @importFrom httr2 request
+#' @importFrom tools R_user_dir
+## usethis namespace: end
+NULL
