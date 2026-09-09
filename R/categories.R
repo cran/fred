@@ -17,16 +17,20 @@
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' # Root category
-#' fred_category()
+#' try({
+#'   # Root category
+#'   fred_category()
 #'
-#' # National Accounts (category 32992)
-#' fred_category(32992)
+#'   # National Accounts (category 32992)
+#'   fred_category(32992)
+#' })
 #' options(op)
 #' }
 fred_category <- function(category_id = 0L) {
   resp <- fred_request("category", category_id = as.integer(category_id))
-  list_to_df(resp[["categories"]])
+  new_fred_tbl(list_to_df(resp[["categories"]]), query = list(
+    endpoint = "category", category_id = as.integer(category_id)
+  ))
 }
 
 
@@ -43,13 +47,17 @@ fred_category <- function(category_id = 0L) {
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' # Top-level categories
-#' fred_category_children()
+#' try({
+#'   # Top-level categories
+#'   fred_category_children()
+#' })
 #' options(op)
 #' }
 fred_category_children <- function(category_id = 0L) {
   resp <- fred_request("category/children", category_id = as.integer(category_id))
-  list_to_df(resp[["categories"]])
+  new_fred_tbl(list_to_df(resp[["categories"]]), query = list(
+    endpoint = "category/children", category_id = as.integer(category_id)
+  ))
 }
 
 
@@ -68,7 +76,9 @@ fred_category_children <- function(category_id = 0L) {
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' fred_category_series(32992)
+#' try({
+#'   fred_category_series(32992)
+#' })
 #' options(op)
 #' }
 fred_category_series <- function(category_id, limit = 1000L) {
@@ -78,5 +88,7 @@ fred_category_series <- function(category_id, limit = 1000L) {
     page_limit = min(as.integer(limit), 1000L),
     category_id = as.integer(category_id)
   )
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(
+    endpoint = "category/series", category_id = as.integer(category_id)
+  ))
 }

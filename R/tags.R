@@ -17,8 +17,10 @@
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' fred_tags()
-#' fred_tags("inflation")
+#' try({
+#'   fred_tags()
+#'   fred_tags("inflation")
+#' })
 #' options(op)
 #' }
 fred_tags <- function(query = NULL, limit = 1000L) {
@@ -30,7 +32,9 @@ fred_tags <- function(query = NULL, limit = 1000L) {
            page_limit = min(as.integer(limit), 1000L)),
       params)
   )
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(
+    endpoint = "tags", search_query = query
+  ))
 }
 
 
@@ -48,7 +52,9 @@ fred_tags <- function(query = NULL, limit = 1000L) {
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' fred_related_tags("gdp")
+#' try({
+#'   fred_related_tags("gdp")
+#' })
 #' options(op)
 #' }
 fred_related_tags <- function(tag_names) {
@@ -61,5 +67,7 @@ fred_related_tags <- function(tag_names) {
     page_limit = 1000L,
     tag_names = tag_names
   )
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(
+    endpoint = "related_tags", search_query = tag_names
+  ))
 }

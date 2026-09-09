@@ -14,13 +14,15 @@
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' fred_sources()
+#' try({
+#'   fred_sources()
+#' })
 #' options(op)
 #' }
 fred_sources <- function() {
   items <- fred_fetch_all("sources", result_key = "sources",
                           page_limit = 1000L)
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(endpoint = "sources"))
 }
 
 
@@ -37,8 +39,10 @@ fred_sources <- function() {
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' # Bureau of Labor Statistics
-#' fred_source_releases(22)
+#' try({
+#'   # Bureau of Labor Statistics
+#'   fred_source_releases(22)
+#' })
 #' options(op)
 #' }
 fred_source_releases <- function(source_id) {
@@ -48,5 +52,7 @@ fred_source_releases <- function(source_id) {
     page_limit = 1000L,
     source_id = as.integer(source_id)
   )
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(
+    endpoint = "source/releases", source_id = as.integer(source_id)
+  ))
 }

@@ -13,13 +13,15 @@
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' fred_releases()
+#' try({
+#'   fred_releases()
+#' })
 #' options(op)
 #' }
 fred_releases <- function() {
   items <- fred_fetch_all("releases", result_key = "releases",
                           page_limit = 1000L)
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(endpoint = "releases"))
 }
 
 
@@ -36,8 +38,10 @@ fred_releases <- function() {
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' # G.19 Consumer Credit release
-#' fred_release_series(14)
+#' try({
+#'   # G.19 Consumer Credit release
+#'   fred_release_series(14)
+#' })
 #' options(op)
 #' }
 fred_release_series <- function(release_id) {
@@ -47,7 +51,9 @@ fred_release_series <- function(release_id) {
     page_limit = 1000L,
     release_id = as.integer(release_id)
   )
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(
+    endpoint = "release/series", release_id = as.integer(release_id)
+  ))
 }
 
 
@@ -65,7 +71,9 @@ fred_release_series <- function(release_id) {
 #' @examples
 #' \donttest{
 #' op <- options(fred.cache_dir = tempdir())
-#' fred_release_dates(53)
+#' try({
+#'   fred_release_dates(53)
+#' })
 #' options(op)
 #' }
 fred_release_dates <- function(release_id) {
@@ -75,5 +83,7 @@ fred_release_dates <- function(release_id) {
     page_limit = 1000L,
     release_id = as.integer(release_id)
   )
-  list_to_df(items)
+  new_fred_tbl(list_to_df(items), query = list(
+    endpoint = "release/dates", release_id = as.integer(release_id)
+  ))
 }
