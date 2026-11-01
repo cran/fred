@@ -1,6 +1,6 @@
 Package: fred
 Title: Access 'Federal Reserve Economic Data'
-Version: 0.3.1
+Version: 0.3.2
 Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
 Description: Provides clean, tidy access to economic data from the 'Federal
     Reserve Economic Data' ('FRED') API <https://fred.stlouisfed.org/docs/api/fred/>.
@@ -27,16 +27,16 @@ Language: en-US
 URL: https://charlescoverdale.github.io/fred/,
         https://github.com/charlescoverdale/fred
 BugReports: https://github.com/charlescoverdale/fred/issues
-RoxygenNote: 7.3.3
 Depends: R (>= 4.1.0)
 Imports: cli (>= 3.6.0), graphics, grDevices, httr2 (>= 1.0.0), stats,
         tools, utils
 Suggests: knitr, nowcast, rmarkdown, testthat (>= 3.0.0), withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-09-09 09:15:20 UTC; charlescoverdale
+Packaged: 2026-11-01 14:08:45 UTC; charlescoverdale
 Author: Charles Coverdale [aut, cre]
 Maintainer: Charles Coverdale <charlesfcoverdale@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-09-09 10:00:07 UTC
+Date/Publication: 2026-11-01 15:20:14 UTC
